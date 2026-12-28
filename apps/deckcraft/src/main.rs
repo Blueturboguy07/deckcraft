@@ -61,7 +61,10 @@ impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         // Sign in with publik comes first: the gate draws itself until the person is signed in
         // (and, the first time, has chosen how the app pays for AI). Nothing of the app shows before.
-        if !self.1.ui(ui) {
+        // The gate can come back over open presentations (a sign-out): the question about unsaved
+        // changes is then drawn in place of it.
+        let asking = self.0.dialog.as_ref().is_some_and(|d| d.id == "quit");
+        if !(asking && !self.1.poll()) && !self.1.ui(ui) {
             return;
         }
         self.0.ui(ui);
@@ -336,6 +339,12 @@ fn main() -> eframe::Result {
                 }
             }
             app.integrated_titlebar = cfg!(target_os = "macos");
+            // winit's own Quit (⌘Q) ends the process without asking about unsaved changes. This
+            // menu has the same items, and its Quit is a close request, like the close button.
+            #[cfg(target_os = "macos")]
+            if let Err(e) = craft_menu::mac::install_app_menu(&cc.egui_ctx, "DeckCraft") {
+                log::warn!("app menu: kept winit's Quit, which ends the app without asking: {e}");
+            }
             if let Some(port) = control_port {
                 let rx = control_server::start(port, cc.egui_ctx.clone());
                 app = app.with_control(rx);

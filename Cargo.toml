@@ -63,11 +63,14 @@ craft-media = { git = "https://github.com/storytold/craft-libs", rev = "c5a1cbfb
 craft-pdf = { git = "https://github.com/storytold/craft-libs", rev = "c5a1cbfb5f9049f9270955caffb5bee5997aebf7", version = "=0.1.0", default-features = false, features = ["write", "write-simple-text"] }
 # craft-update: app-specific pretend versions apply to startup and manual checks.
 craft-update = { git = "https://github.com/storytold/craft-libs", version = "=0.1.0", rev = "c5a1cbfb5f9049f9270955caffb5bee5997aebf7", features = ["egui"] }
+# A macOS app menu whose Quit (⌘Q) asks the app about unsaved changes first; winit's menu quits
+# straight through `terminate:`.
+craft-menu = { git = "https://github.com/storytold/craft-libs", rev = "c5a1cbfb5f9049f9270955caffb5bee5997aebf7", version = "=0.1.0" }
 craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "c5a1cbfb5f9049f9270955caffb5bee5997aebf7", version = "=0.1.0" }
 # The publik module shared by the Craft apps (publikhq.com/sdk/publik.rs.md): Sign in with publik
 # (the gate), usage counting, and publik API or the person's own key. One pin for the whole
 # workspace; branch signin-gate. The crate accepts egui 0.36 and 0.37.
-craft-publik = { git = "https://github.com/Blueturboguy07/craft-publik", rev = "2c384fdeec69c63ce2b03cde0459a831f09b7920", features = ["egui"] }
+craft-publik = { git = "https://github.com/Blueturboguy07/craft-publik", rev = "4f536f7ed089632b67101b4bdb102822125776f1", features = ["egui"] }
 i_overlay = "9"
 quick-xml = "0.41"
 zip = { version = "3", default-features = false, features = ["deflate"] }
