@@ -246,6 +246,12 @@ impl SlideApp {
             // The question must be seen: the page "Report a Bug" closes, its text stays.
             #[cfg(not(target_arch = "wasm32"))]
             craft_publik::report::close();
+            // Also when the window is minimized: ⌘Q and Quit in the Dock menu come here.
+            #[cfg(target_os = "macos")]
+            {
+                ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+                ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+            }
             self.show = None;
             if self.dialog.as_ref().is_none_or(|d| d.id != "quit") {
                 self.dialog = Some(dialogs::Dialog::new("quit"));
