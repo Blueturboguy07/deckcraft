@@ -243,6 +243,9 @@ impl SlideApp {
         // Closing the window with unsaved changes asks first.
         if ctx.input(|i| i.viewport().close_requested()) && !self.quit_confirmed && self.session.documents().iter().any(|d| d.is_dirty()) {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            // The question must be seen: the page "Report a Bug" closes, its text stays.
+            #[cfg(not(target_arch = "wasm32"))]
+            craft_publik::report::close();
             self.show = None;
             if self.dialog.as_ref().is_none_or(|d| d.id != "quit") {
                 self.dialog = Some(dialogs::Dialog::new("quit"));
@@ -292,6 +295,17 @@ impl SlideApp {
             self.requeue_injected_synthetic();
             return;
         }
+        // For the lines "Also sent" of a bug report: a fixed name, never a presentation's.
+        #[cfg(not(target_arch = "wasm32"))]
+        craft_publik::report::page(if self.show.is_some() {
+            "Slide Show"
+        } else if self.backstage.is_some() {
+            "File"
+        } else if self.session.active().is_none() {
+            "Home"
+        } else {
+            "Editor"
+        });
         let t0 = now_ms();
         let t = theme::Tokens::get(&ctx);
         self.note_ui_text(&ctx);

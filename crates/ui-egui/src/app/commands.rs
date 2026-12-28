@@ -37,7 +37,12 @@ impl SlideApp {
                 }
             }
             Ok(_) => {}
-            Err(e) => self.set_status(e.clone()),
+            Err(e) => {
+                // For the lines "Also sent" of a bug report. Paths and file names are taken out there.
+                #[cfg(not(target_arch = "wasm32"))]
+                craft_publik::report::message(e);
+                self.set_status(e.clone());
+            }
         }
         self.drain_requests();
         r
@@ -225,6 +230,11 @@ impl SlideApp {
                 }
                 return Ok(json!({"printed": self.print_pdf(p.clone())}));
             }
+            // publik's page, drawn over the app. The web build has no such page.
+            #[cfg(not(target_arch = "wasm32"))]
+            "app.reportBug" => craft_publik::report::open(),
+            #[cfg(target_arch = "wasm32")]
+            "app.reportBug" => self.pending_urls.push(deckcraft_engine::links::ISSUES.into()),
             "app.about" => self.dialog = Some(dialogs::Dialog::new("about")),
             "app.checkUpdates" => {
                 #[cfg(not(target_arch = "wasm32"))]

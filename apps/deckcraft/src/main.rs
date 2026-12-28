@@ -43,12 +43,19 @@ struct App(
 
 impl eframe::App for App {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        #[cfg(target_os = "macos")]
-        apple_events::poll(&self.2, &mut self.0, ctx);
-        self.0.logic(ctx);
+        // DeckCraft reads input here too: the page "Report a Bug" keeps its keys to itself.
+        craft_publik::report::behind(ctx, || {
+            #[cfg(target_os = "macos")]
+            apple_events::poll(&self.2, &mut self.0, ctx);
+            self.0.logic(ctx);
+        });
     }
     /// Forward native raw input to the wrapped application once per pass.
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
+        // Files dropped on the page "Report a Bug" are not for the app.
+        if craft_publik::report::is_open() {
+            raw.dropped_files.clear();
+        }
         self.0.raw_input_hook(ctx, raw);
     }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {

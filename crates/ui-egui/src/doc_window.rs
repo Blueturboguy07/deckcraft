@@ -96,6 +96,8 @@ pub fn show(app: &mut SlideApp, ctx: &egui::Context) {
                             ui.add_space(16.0);
                             ui.label(RichText::new(format!("Slide {} of {n}", slide + 1)).color(t.text_dim).font(crate::theme::font(13.0)));
                             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                #[cfg(not(target_arch = "wasm32"))]
+                                craft_publik::report::button(ui, 24.0);
                                 if ui.add_enabled(slide + 1 < n, egui::Button::new("Next")).clicked() {
                                     let _ = app.run("view.newWindow", json!({"delta": 1}));
                                 }
