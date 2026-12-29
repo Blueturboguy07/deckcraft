@@ -70,7 +70,7 @@ craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "c5a1cbfb5f9
 # The publik module shared by the Craft apps (publikhq.com/sdk/publik.rs.md): Sign in with publik
 # (the gate), usage counting, and publik API or the person's own key. One pin for the whole
 # workspace; branch signin-gate. The crate accepts egui 0.36 and 0.37.
-craft-publik = { git = "https://github.com/Blueturboguy07/craft-publik", rev = "4f536f7ed089632b67101b4bdb102822125776f1", features = ["egui"] }
+craft-publik = { git = "https://github.com/Blueturboguy07/craft-publik", rev = "61cc428098e0d635ef4b9409e7d3d61b54772eef", features = ["egui"] }
 i_overlay = "9"
 quick-xml = "0.41"
 zip = { version = "3", default-features = false, features = ["deflate"] }
